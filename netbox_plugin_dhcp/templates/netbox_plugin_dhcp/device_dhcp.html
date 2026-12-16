@@ -1,0 +1,52 @@
+{% extends "dcim/device/base.html" %}
+
+{% block content %}
+  <div class="card">
+    <h2 class="card-header">DHCP rėžiai</h2>
+    <div class="card-body">
+      <p>Rodomi tik jums prieinami DHCP būsenos IP adresai. Dėl ribotų teisių rėžiai gali būti nepilni.</p>
+      <div class="table-responsive">
+        <table class="table table-hover">
+          <thead>
+            <tr>
+              <th scope="col">Sąsaja</th>
+              <th scope="col">Sąsajos IP</th>
+              <th scope="col">Potinklis</th>
+              <th scope="col">VRF</th>
+              <th scope="col">DHCP rėžiai</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in rows %}
+              <tr>
+                <td><a href="{{ row.interface.get_absolute_url }}">{{ row.interface }}</a></td>
+                <td><a href="{{ row.address.get_absolute_url }}">{{ row.address }}</a></td>
+                <td>
+                  {% for prefix in row.prefixes %}
+                    <a href="{{ prefix.get_absolute_url }}">{{ prefix }}</a>{% if not forloop.last %}, {% endif %}
+                  {% empty %}
+                    {{ row.network }} (atitinkamo prieinamo Prefix nėra)
+                  {% endfor %}
+                </td>
+                <td>{% if row.address.vrf %}{{ row.address.vrf }}{% else %}Global{% endif %}</td>
+                <td>
+                  {% if row.prefixes %}
+                    {% for start, end in row.ranges %}
+                      {{ start }}{% if start != end %} – {{ end }}{% endif %}{% if not forloop.last %}<br>{% endif %}
+                    {% empty %}
+                      DHCP adresų nerasta
+                    {% endfor %}
+                  {% else %}
+                    Nenustatyta
+                  {% endif %}
+                </td>
+              </tr>
+            {% empty %}
+              <tr><td colspan="5">Prieinamų sąsajų IP adresų nerasta.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+{% endblock %}

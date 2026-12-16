@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "netbox-plugin-dhcp"
+version = "0.1.0"
+description = "Display DHCP IP address ranges for NetBox devices"
+requires-python = ">=3.10"
+
+[tool.setuptools.packages.find]
+include = ["netbox_plugin_dhcp*"]
+
+[tool.setuptools.package-data]
+netbox_plugin_dhcp = ["templates/netbox_plugin_dhcp/*.html"]
