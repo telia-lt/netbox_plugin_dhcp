@@ -1,6 +1,6 @@
 # NetBox Plugin DHCP
 
-NetBox 4.4.6 papildinys įrenginio puslapyje prideda skirtuką **DHCP**. Jis
+NetBox 4.4.6 papildinys įrenginio puslapyje prideda skirtuką **DHCP rėžiai**. Jis
 neredaguoja duomenų ir nesijungia prie DHCP serverio.
 
 Kiekvienam prieinamos sąsajos IP adresui ieškomas tiksliai jo tinklą ir VRF

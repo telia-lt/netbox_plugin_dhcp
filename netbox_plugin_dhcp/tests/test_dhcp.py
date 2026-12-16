@@ -44,6 +44,7 @@ class DeviceDHCPViewTest(TestCase):
     def test_tab_displays_only_matching_dhcp_addresses(self):
         self.client.force_login(self.user)
         device_response = self.client.get(self.device.get_absolute_url())
+        self.assertContains(device_response, "DHCP rėžiai")
         self.assertContains(device_response, reverse("dcim:device_dhcp_ranges", kwargs={"pk": self.device.pk}))
         response = self.client.get(reverse("dcim:device_dhcp_ranges", kwargs={"pk": self.device.pk}))
         self.assertEqual(response.status_code, 200)
