@@ -18,7 +18,7 @@ class DeviceDHCPView(ObjectView):
         "ipam.view_ipaddress",
         "ipam.view_prefix",
     ]
-    tab = ViewTab(label="DHCP", permission="ipam.view_ipaddress")
+    tab = ViewTab(label="DHCP rėžiai", permission="ipam.view_ipaddress")
 
     def get_extra_context(self, request, instance):
         interfaces = Interface.objects.restrict(request.user, "view").filter(
